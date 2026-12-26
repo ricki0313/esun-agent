@@ -1,0 +1,59 @@
+{
+  "version": "synthetic-range-v1",
+  "normal": {
+    "primary_rank": 15, "high_count": 6, "history_age": 3,
+    "high": "0.06", "medium": "0.035", "low": "0.025",
+    "core_target": "0.19", "deadband": "0.01", "cash_target": "0.03",
+    "sector_entry_stop": "0.37"
+  },
+  "exercise": {"version": "rotation-demo-v1", "primary_rank": 15, "primary": "0.030", "reserve": "0.025"},
+  "effective_from": "2030-01-01",
+  "core": "8000",
+  "min_count": 20,
+  "target_count": 21,
+  "max_count": 23,
+  "official_max": 30,
+  "core_low": "0.14",
+  "core_high": "0.24",
+  "official_core": "0.25",
+  "normal_cap": "0.09",
+  "volatile_cap": "0.035",
+  "official_normal": "0.10",
+  "cash_warn": "0.22",
+  "cash_limit": "0.25",
+  "sector_cap": "0.40",
+  "sensitive_sector_cap": "0.35",
+  "min_active_share": 0.15,
+  "exit_rank": 35,
+  "min_age": 5,
+  "screen": {
+    "groups": {
+      "trend": [
+        "momentum_skip",
+        "price60",
+        "ma_ratio",
+        "distance_high"
+      ],
+      "chips": [
+        "foreign",
+        "trust",
+        "margin"
+      ],
+      "revenue": [
+        "growth",
+        "surprise",
+        "high"
+      ]
+    },
+    "inverse": [
+      "margin"
+    ],
+    "weights": {
+      "trend": 0.6,
+      "chips": 0.4,
+      "revenue": 0
+    },
+    "missing_score": 50,
+    "top_percentile": 95
+  }
+}

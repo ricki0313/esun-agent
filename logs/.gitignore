@@ -1,0 +1,4 @@
+# Execution records are local runtime artifacts, not source code.
+*.json
+.run_*.tmp
+.settlement_*.tmp
