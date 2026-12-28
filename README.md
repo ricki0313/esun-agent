@@ -4,6 +4,41 @@ Turn a dated snapshot of prices, evidence and current holdings into an auditable
 
 **Normal trading is the default.** Use `final` to suspend every purchase, including additions and core top-ups. Both policies use the same eligibility evidence, fee calculations, portfolio limits and independent order checks. Examples are synthetic. This tool has no broker connection or automatic submission.
 
+## Competition results
+
+[**Read the project report**](docs/E.SUN_AI_Agent_Final_Report.pdf) · [Download PDF](https://github.com/ricki0313/esun-agent/raw/main/docs/E.SUN_AI_Agent_Final_Report.pdf) · Traditional Chinese · 18 pages
+
+In the **2026 AI CUP E.SUN AI Challenge**, our team managed a simulated portfolio of Taiwanese stocks. We submitted 24 daily plans across 24 trading days (October 27–November 27, 2026).
+
+| Category | Final rank / registered teams |
+|---|---:|
+| Overall Ranking | **112 / 659** |
+| Student Division Ranking | **90 / 399** |
+
+Ranks reflect the preliminary round’s closing standings. The counts above include all registered teams. Section 1 of the report gives the counts of teams that qualified for a rank.
+
+| Portfolio metric | Result |
+|---|---:|
+| Initial capital | NT$1,000,000,000 |
+| Ending value | ≈ NT$847,000,000 |
+| Cumulative return after trading costs | −15.30% |
+| Maximum drawdown | −19.17% |
+| Simulated trade executions | 152 |
+
+The portfolio trailed the TAIEX (−14.62%) by 0.68 percentage points, with a maximum drawdown 4.22 percentage points smaller than the index’s. We chose the TAIEX as a benchmark for this analysis. The competition ranked teams by ending portfolio value.
+
+![Cumulative returns from a common October 22 baseline through November 27, 2026. The portfolio finished at −15.30% and the TAIEX at −14.62%.](docs/cumulative-return.png)
+
+### Competition workflow
+
+Before each trading session, the system froze the available data, ranked 150 stocks and passed the candidates to five AI reviewers. A rules-based trading module calculated whole-lot orders. The team reviewed the plan before submitting it manually.
+
+![Account, market and team inputs flow through a dated snapshot, stock selection, five AI roles, trade sizing and risk checks to a manually submitted plan.](docs/system-architecture.png)
+
+The report describes the competition system. This repository ships a standalone planner with synthetic examples and support for user-supplied data.
+
+**Report clarification (section 3.2).** The PDF describes a percentage change in margin financing. The code used the five-session change in shares (ending balance minus starting balance), assigning lower scores to larger increases.
+
 ## Try both modes
 
 Run from the checkout. Each command that writes a file requires an unused filename.
